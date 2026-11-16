@@ -199,6 +199,7 @@ const posts = (fs.existsSync(NEWS) ? fs.readdirSync(NEWS) : []).filter(f => f.en
   const date = String(data.date || '').slice(0, 10) || TODAY;
   const slug = data.slug || slugify(f.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, ''));
   const cat = /press/i.test(data.category || '') ? 'Press release' : 'Blog';
+  if (data.video && !fs.existsSync(path.join(SRC, String(data.video).replace(/^\/+/, '')))) { console.warn(`! video missing, skipped: ${data.video}`); delete data.video; }
   return { ...data, date, slug, cat, body, url: `/news/${slug}`, image: data.image ? String(data.image).replace(/^\/+/, '') : '' };
 }).filter(p => p.title && p.draft !== true && p.date <= TODAY).sort((a, b) => b.date.localeCompare(a.date));
 
@@ -234,6 +235,7 @@ for (const p of posts) {
     <article class="wrap article">
       ${p.image ? `<figure class="article-hero-img"><img src="${esc(p.image)}" alt="${esc(p.image_alt || p.title)}" width="1200" height="750"></figure>` : ''}
       ${p.summary ? `<p class="lead">${esc(p.summary)}</p>` : ''}
+      ${p.video ? `<figure class="article-video" style="margin:0 auto 28px;max-width:420px"><video controls muted playsinline preload="none" width="720" height="1280" style="width:100%;height:auto;border-radius:16px;display:block;background:#111"${p.video_poster ? ` poster="${esc(String(p.video_poster).replace(/^\/+/, ''))}"` : ''}><source src="${esc(String(p.video).replace(/^\/+/, ''))}" type="video/mp4"></video>${p.video_caption ? `<figcaption style="font-size:.85rem;opacity:.75;text-align:center;margin-top:8px">${esc(p.video_caption)}</figcaption>` : ''}</figure>` : ''}
       <div class="prose">
 ${withPostCtas(markdown(p.body), p)}
       </div>
@@ -247,7 +249,7 @@ ${withPostCtas(markdown(p.body), p)}
   write(`news/${p.slug}.html`, page({
     depth: 1, mainHtml: main,
     meta: { title: p.seo_title || (p.title.length > 52 ? p.title : `${p.title} | Upsize`), description: p.seo_description || p.summary || p.title, url: p.url, ogImage: p.image, ogType: 'article', nav: 'news',
-      ldExtra: [articleLd, crumbsLd([['Home', '/'], ['News', '/news/'], [p.title, p.url]]), ...(faqQs.length ? [faqLd(faqQs)] : [])] }
+      ldExtra: [articleLd, ...(p.video ? [{ '@context': 'https://schema.org', '@type': 'VideoObject', name: p.video_title || p.title, description: p.video_caption || p.summary || p.title, thumbnailUrl: SITE + '/' + String(p.video_poster || p.image).replace(/^\/+/, ''), contentUrl: SITE + '/' + String(p.video).replace(/^\/+/, ''), uploadDate: p.date, ...(p.video_duration ? { duration: p.video_duration } : {}), publisher: { '@id': SITE + '/#business' } }] : []), crumbsLd([['Home', '/'], ['News', '/news/'], [p.title, p.url]]), ...(faqQs.length ? [faqLd(faqQs)] : [])] }
   }));
 }
 
