@@ -3,7 +3,7 @@ title: "Roof repair and tile coating in Peterborough: before and after video"
 seo_title: "Roof Repair & Tile Coating Peterborough: Before and After Video"
 seo_description: "Watch a Peterborough terrace roof repaired, coated and finished next to the untreated roof next door. When coating makes sense, and when a new roof is better."
 category: "Blog"
-date: 2026-11-12
+date: 2026-12-10
 slug: roof-repair-coating-peterborough-video
 summary: "A Peterborough terrace roof repaired, coated and finished, filmed next to the untreated roof next door. What we did, when tile coating makes sense, and when a new roof is the better buy."
 image: images/roof-repair-coating-peterborough.jpg
@@ -13,7 +13,7 @@ video_poster: images/roof-repair-coating-peterborough-poster.jpg
 video_title: "Roof repair and tile coating on a Peterborough terrace"
 video_caption: "The finished roof, filmed from the scaffold next to the untreated roof next door."
 video_duration: PT17S
-draft: true
+draft: false
 ---
 This short video shows a terraced house roof in Peterborough after we repaired it, coated the tiles and finished the flat roof at the back. The roof next door has not been treated, so you can see the difference side by side.
 

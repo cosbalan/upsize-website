@@ -3,11 +3,11 @@ title: "Flat roof cost in 2026: repair and replacement prices in Peterborough"
 seo_title: "Flat Roof Cost 2026: Repair & Replacement Prices Peterborough"
 seo_description: "How much a flat roof costs in Peterborough in 2026: EPDM from £90/m², garage roofs, extensions, dormers and repairs, plus what pushes the price up or down."
 category: "Blog"
-date: 2026-11-09
+date: 2026-12-10
 summary: "Flat roof prices in Peterborough for 2026: EPDM per m², garage and extension roofs, dormers and repairs, what changes the price, and when a repair is enough."
 image: images/flat-roof-new-osb-deck-epdm-peterborough-wide.jpg
 image_alt: "New OSB deck being fitted before an EPDM rubber flat roof in Peterborough"
-draft: true
+draft: false
 ---
 A new EPDM rubber flat roof in Peterborough typically costs **£90–£140 per m²** fitted in 2026, including the new deck, waste removal and VAT. A garage or small extension roof usually comes to **£1,400–£2,900**, and a flat roof repair **£230–£700**.
 
